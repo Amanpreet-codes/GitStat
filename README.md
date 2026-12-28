@@ -1,142 +1,77 @@
-# 🚀 Git Stat (DevTracker)
+# GitStat
 
-A modern GitHub analytics dashboard that visualizes developer activity with commit trends, streak tracking, repository insights, and time-based statistics.
-
-Built using **Next.js App Router**, **TypeScript**, and **Tailwind CSS**, with a focus on clean UX, server-first data fetching, and production-grade architecture.
+A GitHub commit gamification dashboard inspired by **Strong** and **Liftoff** — complete with XP ranks, streaks, streak-break reminders, custom goals, tiered achievements, personal records, interactive charts, full light/dark mode, and a zero-setup **Live Demo Mode**.
 
 ---
 
-## ✨ Features
+## Features
 
-- 🔐 **GitHub OAuth Authentication**
-  - Secure login via GitHub using NextAuth - Separate OAuth apps for development and production
-
-- 📊 **Dashboard Analytics**
-  - Total repositories overview
-  - Commit counts with configurable time windows
-  - Per-repository commit breakdown
-  - Commit streak tracking
-
-- 📈 **Commit Trends**
-  - Interactive line chart for commits over time
-  - Fully responsive and dark-mode aware
-
-- ⏱ **Time-Based Filtering**
-  - activity for last 1 day, 3 days, week, month, or year
-  - Client-side updates backed by server data
-
-- 🌗 **Light / Dark Theme**
-  - System-aware theme switching
-  - Powered by `next-themes` + Tailwind CSS v4
-
-- ⚡ **PerViewformance & UX**
-  - Server Components for data fetching
-  - Client Components only where required
-  - Loading states and graceful fallbacks
-
----
-
-## 🧠 Tech Stack
-
-- **Framework:** Next.js (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS v4
-- **Authentication:** NextAuth.js (GitHub Provider)
-- **Charts:** Recharts
-- **Theming:** next-themes
-- **Deployment:** Vercel
+- **Instant Live Demo Mode**
+  - Explore realistic 180-day commit data across 9 repositories at `/dashboard?demo=1` (even without OAuth keys).
+  - Click **+1 Commit** / **Simulate Today's Commit** to watch streaks lock in, XP & rank bars update, goals progress, and the streak-break reminder dismiss live.
+- **XP Ranks & Divisions (Bronze → Mythic)**
+  - Earn XP from commits, active days, streaks, achievements, repositories, and stars.
+  - Interactive Rank Ladder modal and collapsible XP breakdown.
+- **Streaks, Shields & Break Reminders**
+  - Live UTC countdown alert when an active streak is at risk today.
+  - Optional browser notification reminder toggle.
+  - Streak shields earned every 7 consecutive days (up to 3).
+- **Custom Commit Goals**
+  - Create daily, weekly (7d), monthly (30d), or streak targets persisted in `localStorage`.
+- **16 Tiered Achievements**
+  - Bronze, Silver, Gold, and Diamond badges across Streaks, Volume, Consistency, Repos, and Special categories with progress bars.
+- **Personal Records (PRs)**
+  - Best Day PR, Best Week PR, Longest Streak, and Avg Commits / Active Day.
+- **Rich Theme-Aware Charts**
+  - 26/36-week Contribution Heatmap Calendar with hover tooltips.
+  - Continuous Area Chart + 7-day rolling average (`7D`, `30D`, `90D`, `180D`).
+  - Peak Coding Days (Mon–Sun) bar chart, Language Mix bar, and Repository Leaderboard.
+- **Commit Session Log**
+  - Searchable, repo-filterable feed of recent commits with relative timestamps and SHA links.
+- **Full Light & Dark Mode**
+  - Semantic CSS variables power every page, card, chart tooltip, heatmap cell, and auth screen.
+- **Graceful GitHub OAuth**
+  - Custom `/signin` page with clear setup checklist and error messaging instead of bare NextAuth error screens.
 
 ---
 
-## 🏗 Architecture Highlights
+## GitHub OAuth Setup
 
-- Server-side data fetching using async Server Components
-- Clear Server ↔ Client boundaries
-- Client-only Providers for theming and interactivity
-- Deterministic analytics (no unreliable AI summaries)
-- Modular, reusable dashboard components
-
----
-
-## 📂 Project Structure (Simplified)
-
-```text
-app/
-    globals.css
-    layout.tsx
-    page.tsx
-    api/
-        auth/
-            [...nextauth]/
-                route.ts
-        commit-counts/
-            route.ts
-    dashboard/
-        page.tsx
-        components/
-            CommitsLineChart.tsx
-            CommitsStatCard.tsx
-            ProfileCard.tsx
-            StatsCard.tsx
-            StreaksCard.tsx
-            TotalRepo.tsx
-components/
-    Header.tsx
-    Footer.tsx
-    Providers.tsx
-lib/
-    authOptions.ts
-    chart.ts
-    github.ts
-    streaks.ts
-types/
-    next-auth.d.ts
-```
-
----
-
-## 🛠 Environment Variables
-
-Create a `.env.local` file:
+1. Go to **GitHub → Settings → Developer settings → OAuth Apps → New OAuth App** (`https://github.com/settings/developers`).
+2. Fill in:
+   - **Application name:** `GitStat (Local)`
+   - **Homepage URL:** `http://localhost:3000`
+   - **Authorization callback URL:** `http://localhost:3000/api/auth/callback/github`
+3. Copy the **Client ID** and generate a new **Client Secret**.
+4. Create `.env.local` in the project root:
 
 ```env
-GITHUB_ID=your_github_client_id
-GITHUB_SECRET=your_github_client_secret
-
-NEXTAUTH_SECRET=your_nextauth_secret
+GITHUB_ID=your_github_oauth_client_id
+GITHUB_SECRET=your_github_oauth_client_secret
+NEXTAUTH_SECRET=generate_with_openssl_rand_base64_32
 NEXTAUTH_URL=http://localhost:3000
 ```
 
-> ⚠️ Use **separate GitHub OAuth apps and secrets** for development and production.
-
----
-
-## ▶️ Running Locally
+5. Restart the dev server:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Visit: `http://localhost:3000`
+Generate a strong `NEXTAUTH_SECRET` with:
+
+```bash
+openssl rand -base64 32
+```
 
 ---
 
-## 🚀 Deployment
+## Scripts
 
-Deployed on **Vercel** with:
-
-- Environment-specific secrets
-- GitHub OAuth production callback URL
-- Optimized server-side rendering
-
----
-
-## 🧩 Future Improvements
-
-- Weekly activity summaries
-- Language usage breakdown
-- Repository-level drill-down views
-- Exportable activity reports
-
----
+```bash
+npm run dev      # Start local dev server
+npm run build    # Production build
+npm run start    # Start production server
+npm run lint     # Run ESLint
+```

@@ -1,9 +1,117 @@
 @import 'tailwindcss';
 
-/* 👇 THIS IS THE FIX */
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+    --bg-canvas: #f6f7f9;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #f0f2f5;
+    --border-subtle: #e4e7ec;
+    --border-strong: #d0d5dd;
+    --text-primary: #101828;
+    --text-secondary: #475467;
+    --text-muted: #667085;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --heat-0: #ebedf0;
+    --heat-1: #a7f3d0;
+    --heat-2: #34d399;
+    --heat-3: #10b981;
+    --heat-4: #047857;
+}
+
+.dark {
+    --bg-canvas: #09090b;
+    --bg-surface: #111114;
+    --bg-surface-muted: #18181c;
+    --border-subtle: #232329;
+    --border-strong: #32323b;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --accent: #10b981;
+    --accent-hover: #34d399;
+    --heat-0: #1b1b21;
+    --heat-1: #064e3b;
+    --heat-2: #047857;
+    --heat-3: #10b981;
+    --heat-4: #34d399;
+}
+
+html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+}
+
+html.dark {
+    color-scheme: dark;
+}
+
 body {
-    @apply bg-white text-black dark:bg-zinc-950 dark:text-zinc-100;
-    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.bg-grid-pattern {
+    background-image:
+        linear-gradient(to right, rgba(16, 24, 40, 0.045) 1px, transparent 1px),
+        linear-gradient(
+            to bottom,
+            rgba(16, 24, 40, 0.045) 1px,
+            transparent 1px
+        );
+    background-size: 40px 40px;
+}
+
+.dark .bg-grid-pattern {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.035) 1px,
+            transparent 1px
+        );
+    background-size: 40px 40px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(113, 113, 122, 0.35);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(113, 113, 122, 0.55);
+}
+
+@keyframes pulse-soft {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.72;
+    }
+}
+
+.animate-pulse-soft {
+    animation: pulse-soft 2.2s ease-in-out infinite;
 }

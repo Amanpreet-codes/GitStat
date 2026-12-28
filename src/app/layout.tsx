@@ -3,8 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header'
 import Providers from '@/components/Providers'
-import { getServerSession } from 'next-auth'
-import { authOptions } from './lib/authOptions'
+import { getSafeSession } from './lib/authOptions'
 
 const geistSans = Geist({
     variable: '--font-geist-sans',
@@ -17,19 +16,21 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-    title: 'Git Stat',
-    description: 'Gamify you commits',
+    title: 'GitStat — Gamify Your GitHub Commits',
+    description:
+        'Track GitHub commits across repos with streaks, gym-style ranks, goals, achievements, streak-break reminders, and interactive charts.',
 }
+
 export default async function RootLayout({
     children,
 }: Readonly<{
     children: React.ReactNode
 }>) {
-    const session = await getServerSession(authOptions)
+    const session = await getSafeSession()
     return (
-        <html lang="en" suppressHydrationWarning={true}>
+        <html lang="en" suppressHydrationWarning>
             <body
-                className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+                className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col`}
             >
                 <Providers>
                     <Header
@@ -37,14 +38,13 @@ export default async function RootLayout({
                             session
                                 ? {
                                       name: session.user?.name ?? null,
-                                      login: session.user?.email ?? null,
+                                      login: session.user?.login ?? null,
                                       avatar_url: session.user?.image ?? null,
                                   }
                                 : null
                         }
                     />
-
-                    {children}
+                    <main className="flex-1">{children}</main>
                 </Providers>
             </body>
         </html>

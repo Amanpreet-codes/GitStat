@@ -1,9 +1,13 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { signOut } from 'next-auth/react'
 import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
+import { LogOut, Moon, Sun, Play, LayoutDashboard } from 'lucide-react'
+import BrandMark from './BrandMark'
 
 interface Props {
     user: {
@@ -16,82 +20,118 @@ interface Props {
 export default function Header({ user }: Props) {
     const { setTheme, resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
+    const pathname = usePathname()
 
     useEffect(() => {
         setMounted(true)
     }, [])
 
-    return (
-        <header className="flex w-full border-b border-black/10 dark:border-zinc-800 h-16 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md items-center justify-between px-6">
-            <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center font-bold shadow text-white rounded">
-                    DT
-                </div>
-                <h1 className="text-lg font-semibold text-black dark:text-white">
-                    DevTracker
-                </h1>
-            </div>
-            <div className="flex gap-3 items-center">
-                <button
-                    aria-label="Toggle theme"
-                    title="Toggle theme"
-                    onClick={() =>
-                        setTheme(resolvedTheme === 'light' ? 'dark' : 'light')
-                    }
-                    className="p-2 rounded-md bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10"
-                >
-                    {mounted &&
-                        (resolvedTheme === 'light' ? (
-                            // moon icon
-                            <svg
-                                width="18"
-                                height="18"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
-                                    fill="currentColor"
-                                />
-                            </svg>
-                        ) : (
-                            // sun icon
-                            <svg
-                                width="18"
-                                height="18"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M12 4V2M12 22v-2M4.93 4.93L3.51 3.51M20.49 20.49l-1.42-1.42M2 12H4M20 12h2M4.93 19.07l-1.42 1.42M20.49 3.51L19.07 4.93M12 8a4 4 0 100 8 4 4 0 000-8z"
-                                    stroke="currentColor"
-                                    strokeWidth="1.5"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                        ))}
-                </button>
+    const isDark = resolvedTheme === 'dark'
 
-                {user && (
-                    <div className="flex gap-3 items-center">
-                        <Image
-                            src={user.avatar_url ?? '/placeholder.png'}
-                            alt="avatar"
-                            width={32}
-                            height={32}
-                            className="rounded-full ring-2 ring-emerald-500/20"
-                        />
-                        <button
-                            className="px-3 py-1.5 rounded-md bg-red-500/10 text-red-600 dark:text-red-400 transition hover:bg-red-500/20 border border-red-500/20"
-                            onClick={() => signOut({ callbackUrl: '/' })}
+    return (
+        <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
+            <div className="max-w-7xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-6">
+                    <Link
+                        href="/"
+                        className="flex items-center gap-2.5 group"
+                    >
+                        <BrandMark className="w-8 h-8 transition-transform group-hover:scale-105" />
+                        <span className="text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
+                            Git<span className="text-emerald-600 dark:text-emerald-400">Stat</span>
+                        </span>
+                    </Link>
+
+                    <nav className="hidden sm:flex items-center gap-1">
+                        <Link
+                            href="/dashboard"
+                            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition inline-flex items-center gap-1.5 ${
+                                pathname === '/dashboard'
+                                    ? 'bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-white'
+                                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100/70 dark:hover:bg-zinc-900/70'
+                            }`}
                         >
-                            Sign Out
-                        </button>
-                    </div>
-                )}
+                            <LayoutDashboard className="w-3.5 h-3.5" />
+                            {user ? 'Dashboard' : 'Live Demo'}
+                        </Link>
+                    </nav>
+                </div>
+
+                <div className="flex items-center gap-2 sm:gap-3">
+                    <button
+                        type="button"
+                        aria-label="Toggle theme"
+                        title={
+                            mounted
+                                ? isDark
+                                    ? 'Switch to light mode'
+                                    : 'Switch to dark mode'
+                                : 'Toggle theme'
+                        }
+                        onClick={() => setTheme(isDark ? 'light' : 'dark')}
+                        className="w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 flex items-center justify-center transition cursor-pointer"
+                    >
+                        {mounted ? (
+                            isDark ? (
+                                <Sun className="w-4 h-4 text-amber-400" />
+                            ) : (
+                                <Moon className="w-4 h-4 text-zinc-700" />
+                            )
+                        ) : (
+                            <span className="w-4 h-4" />
+                        )}
+                    </button>
+
+                    {user ? (
+                        <div className="flex items-center gap-2.5 pl-1">
+                            <div className="hidden md:flex flex-col items-end leading-tight">
+                                <span className="text-xs font-semibold text-zinc-900 dark:text-white">
+                                    {user.name ?? user.login ?? 'Developer'}
+                                </span>
+                                {user.login && (
+                                    <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                                        @{user.login}
+                                    </span>
+                                )}
+                            </div>
+                            {user.avatar_url && (
+                                <Image
+                                    src={user.avatar_url}
+                                    alt={user.name ?? 'User avatar'}
+                                    width={34}
+                                    height={34}
+                                    className="rounded-full ring-2 ring-emerald-500/30"
+                                />
+                            )}
+                            <button
+                                type="button"
+                                onClick={() => signOut({ callbackUrl: '/' })}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 transition cursor-pointer"
+                            >
+                                <LogOut className="w-3.5 h-3.5" />
+                                <span className="hidden sm:inline">Sign Out</span>
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="flex items-center gap-2">
+                            {pathname !== '/dashboard' && (
+                                <Link
+                                    href="/dashboard?demo=1"
+                                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition"
+                                >
+                                    <Play className="w-3.5 h-3.5 text-emerald-500 fill-emerald-500" />
+                                    Demo
+                                </Link>
+                            )}
+                            <Link
+                                href="/signin"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 transition shadow-sm"
+                            >
+                                Sign in
+                            </Link>
+                        </div>
+                    )}
+                </div>
             </div>
         </header>
     )
