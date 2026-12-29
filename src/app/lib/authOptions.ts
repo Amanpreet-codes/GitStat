@@ -92,7 +92,7 @@ export const authOptions: NextAuthOptions = {
             },
             authorization: {
                 params: {
-                    scope: 'read:user user:email public_repo',
+                    scope: 'read:user user:email',
                 },
             },
             userinfo: {

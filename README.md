@@ -1,6 +1,6 @@
 # GitStat
 
-A GitHub commit gamification dashboard inspired by **Strong** and **Liftoff** — complete with XP ranks, streaks, streak-break reminders, custom goals, tiered achievements, personal records, interactive charts, full light/dark mode, and a zero-setup **Live Demo Mode**.
+A GitHub commit gamification dashboard with XP ranks, streaks, streak-break reminders, custom goals, tiered achievements, personal records, interactive charts, and a zero-setup **Live Demo Mode**.
 
 ---
 

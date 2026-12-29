@@ -175,7 +175,8 @@ export default function SignInClient({
                             <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             <span>
                                 GitHub OAuth is configured. Read-only access to
-                                your profile & public repos.
+                                your profile &amp; public repos (no write
+                                permissions).
                             </span>
                         </div>
                     )}

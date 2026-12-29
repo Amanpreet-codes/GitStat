@@ -67,7 +67,7 @@ export default async function LandingPage() {
                         </h1>
 
                         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
-                            Inspired by Strong and Liftoff — GitStat turns your
+                            GitStat turns your
                             daily GitHub activity into streaks, XP ranks, custom
                             volume goals, unlockable badges, and streak-break
                             reminders.

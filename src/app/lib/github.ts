@@ -112,7 +112,7 @@ export async function getGitHubUser(): Promise<GitHubUser> {
 
 export async function getGitHubRepos(): Promise<GitHubRepo[]> {
     return githubRequest<GitHubRepo[]>(
-        '/user/repos?per_page=100&sort=pushed&direction=desc&affiliation=owner,collaborator'
+        '/user/repos?per_page=100&sort=pushed&direction=desc&type=public'
     )
 }
 
