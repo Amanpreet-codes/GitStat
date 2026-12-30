@@ -14,65 +14,67 @@ export default function ProfileCard({
     totalStars,
 }: ProfileCardProps) {
     return (
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-sm space-y-4">
-            <div className="flex items-center gap-3.5">
+        <div className="card-surface p-5 space-y-4">
+            <div className="flex items-center gap-3">
                 <Image
                     src={user.avatar_url}
                     alt={`${user.login} avatar`}
-                    width={56}
-                    height={56}
-                    className="rounded-full ring-2 ring-emerald-500/30 shrink-0"
+                    width={48}
+                    height={48}
+                    className="rounded-full border border-[var(--border-strong)] shrink-0"
                 />
                 <div className="min-w-0">
-                    <h2 className="text-base font-bold text-zinc-900 dark:text-white truncate">
+                    <h2 className="text-sm font-bold text-[var(--text-primary)] truncate">
                         {user.name ?? user.login}
                     </h2>
-                    <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 truncate">
+                    <p className="text-xs font-mono text-[var(--text-muted)] truncate">
                         @{user.login}
                     </p>
                 </div>
             </div>
 
             {user.bio && (
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                     {user.bio}
                 </p>
             )}
 
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="rounded-xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-zinc-800 p-2.5">
-                    <p className="text-zinc-500 dark:text-zinc-400">Repos</p>
-                    <p className="font-mono font-bold text-base text-zinc-900 dark:text-white">
+            <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="card-muted p-2.5">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                        Repos
+                    </p>
+                    <p className="font-mono tabular-nums font-bold text-base text-[var(--text-primary)]">
                         {repoCount}
                     </p>
                 </div>
-                <div className="rounded-xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-zinc-800 p-2.5">
-                    <p className="text-zinc-500 dark:text-zinc-400">Stars</p>
-                    <p className="font-mono font-bold text-base text-zinc-900 dark:text-white">
+                <div className="card-muted p-2.5">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                        Stars
+                    </p>
+                    <p className="font-mono tabular-nums font-bold text-base text-[var(--text-primary)]">
                         {totalStars}
                     </p>
                 </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-zinc-100 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400">
-                <span className="inline-flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5" />
-                    <strong className="text-zinc-900 dark:text-white font-mono">
-                        {user.followers}
-                    </strong>{' '}
-                    followers ·{' '}
-                    <strong className="text-zinc-900 dark:text-white font-mono">
-                        {user.following}
-                    </strong>{' '}
-                    following
-                </span>
+            <div className="flex items-center gap-1.5 pt-2.5 border-t border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
+                <Users className="w-3.5 h-3.5" />
+                <strong className="text-[var(--text-primary)] font-mono tabular-nums">
+                    {user.followers}
+                </strong>{' '}
+                followers ·{' '}
+                <strong className="text-[var(--text-primary)] font-mono tabular-nums">
+                    {user.following}
+                </strong>{' '}
+                following
             </div>
 
             <a
                 href={user.html_url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
             >
                 View GitHub Profile
                 <ExternalLink className="w-3 h-3" />

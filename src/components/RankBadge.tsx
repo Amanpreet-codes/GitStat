@@ -11,38 +11,37 @@ export default function RankBadge({
         size === 'sm'
             ? 'w-7 h-7'
             : size === 'lg'
-              ? 'w-14 h-14'
-              : 'w-10 h-10'
+              ? 'w-12 h-12'
+              : 'w-9 h-9'
 
     return (
         <div
-            className={`${dims} rounded-xl bg-gradient-to-br ${rank.gradient} p-[2px] shadow-sm shrink-0`}
+            className={`${dims} rounded-lg border flex items-center justify-center shrink-0 bg-[var(--bg-surface-muted)]`}
+            style={{ borderColor: rank.color }}
             title={`${rank.name} · ${rank.division}`}
         >
-            <div className="w-full h-full rounded-[10px] bg-white dark:bg-zinc-950 flex items-center justify-center">
-                <svg
-                    viewBox="0 0 24 24"
-                    className="w-[62%] h-[62%]"
-                    fill="none"
-                    aria-hidden="true"
-                >
-                    <path
-                        d="M12 2.5L20 7v6.2c0 4.2-3.2 7.2-8 8.3-4.8-1.1-8-4.1-8-8.3V7l8-4.5z"
-                        fill={rank.color}
-                        fillOpacity="0.18"
-                        stroke={rank.color}
-                        strokeWidth="1.9"
-                        strokeLinejoin="round"
-                    />
-                    <path
-                        d="M8.5 12.2l2.3 2.3 4.7-4.7"
-                        stroke={rank.color}
-                        strokeWidth="2.1"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    />
-                </svg>
-            </div>
+            <svg
+                viewBox="0 0 24 24"
+                className="w-[60%] h-[60%]"
+                fill="none"
+                aria-hidden="true"
+            >
+                <path
+                    d="M12 2.75L19.5 6.8v5.9c0 4.05-3.05 6.95-7.5 8.05-4.45-1.1-7.5-4-7.5-8.05V6.8L12 2.75z"
+                    fill={rank.color}
+                    fillOpacity="0.16"
+                    stroke={rank.color}
+                    strokeWidth="1.9"
+                    strokeLinejoin="round"
+                />
+                <path
+                    d="M8.7 12.2l2.2 2.2 4.4-4.4"
+                    stroke={rank.color}
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+            </svg>
         </div>
     )
 }

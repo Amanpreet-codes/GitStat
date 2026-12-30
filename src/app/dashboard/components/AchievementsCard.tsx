@@ -79,35 +79,35 @@ export default function AchievementsCard({
     }, [achievements, statusFilter, category])
 
     return (
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm space-y-5">
+        <div className="card-surface p-5 sm:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h2 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                        <Trophy className="w-4 h-4 text-amber-500" />
+                    <h2 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
+                        <Trophy className="w-4 h-4 text-[var(--accent)]" />
                         Achievements
                     </h2>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                        <span className="font-mono font-semibold text-zinc-900 dark:text-white">
+                    <p className="text-xs text-[var(--text-muted)] mt-0.5 tabular-nums">
+                        <span className="font-mono font-semibold text-[var(--text-primary)]">
                             {unlockedCount}/{achievements.length}
                         </span>{' '}
                         unlocked ·{' '}
-                        <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                        <span className="font-mono font-semibold text-[var(--accent)]">
                             +{xpEarned} XP
                         </span>{' '}
                         earned
                     </p>
                 </div>
 
-                <div className="flex items-center gap-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 p-0.5 self-start">
+                <div className="flex items-center gap-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-0.5 self-start">
                     {(['all', 'unlocked', 'locked'] as const).map((s) => (
                         <button
                             key={s}
                             type="button"
                             onClick={() => setStatusFilter(s)}
-                            className={`px-2.5 py-1 rounded-md text-xs font-semibold capitalize transition cursor-pointer ${
+                            className={`px-2.5 py-1 rounded text-xs font-mono font-semibold capitalize transition cursor-pointer ${
                                 statusFilter === s
-                                    ? 'bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white shadow-xs'
-                                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                                    ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)]'
+                                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                             }`}
                         >
                             {s}
@@ -116,17 +116,16 @@ export default function AchievementsCard({
                 </div>
             </div>
 
-            {/* Category pills */}
             <div className="flex flex-wrap gap-1.5">
                 {CATEGORIES.map((c) => (
                     <button
                         key={c.key}
                         type="button"
                         onClick={() => setCategory(c.key)}
-                        className={`px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-md text-xs font-medium border transition cursor-pointer ${
                             category === c.key
-                                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                                : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                                ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                                : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                         }`}
                     >
                         {c.label}
@@ -134,7 +133,7 @@ export default function AchievementsCard({
                 ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {filtered.map((a) => {
                     const Icon = ICON_MAP[a.icon] || Trophy
                     const tier = TIER_STYLES[a.tier]
@@ -146,53 +145,53 @@ export default function AchievementsCard({
                     return (
                         <div
                             key={a.id}
-                            className={`rounded-xl border p-4 transition flex flex-col justify-between gap-3 ${
+                            className={`rounded-lg border p-4 flex flex-col justify-between gap-3 ${
                                 a.unlocked
-                                    ? `border-zinc-200 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-950/60 ring-1 ${tier.ring}`
-                                    : 'border-zinc-200/70 dark:border-zinc-800/80 bg-zinc-50/30 dark:bg-zinc-950/20 opacity-75'
+                                    ? 'border-[var(--border-strong)] bg-[var(--bg-surface-muted)]/60'
+                                    : 'border-[var(--border-subtle)] opacity-70'
                             }`}
                         >
-                            <div className="flex items-start justify-between gap-2">
-                                <div className="flex items-start gap-3">
-                                    <div
-                                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
-                                            a.unlocked
-                                                ? tier.badge
-                                                : 'bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-400'
-                                        }`}
-                                    >
-                                        {a.unlocked ? (
-                                            <Icon className="w-5 h-5" />
-                                        ) : (
-                                            <Lock className="w-4 h-4" />
-                                        )}
-                                    </div>
-                                    <div>
-                                        <p className="text-sm font-bold text-zinc-900 dark:text-white leading-snug">
-                                            {a.title}
-                                        </p>
-                                        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
-                                            {a.description}
-                                        </p>
-                                    </div>
+                            <div className="flex items-start gap-3">
+                                <div
+                                    className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 border ${
+                                        a.unlocked
+                                            ? tier.badge
+                                            : 'bg-[var(--bg-surface-muted)] border-[var(--border-subtle)] text-[var(--text-muted)]'
+                                    }`}
+                                >
+                                    {a.unlocked ? (
+                                        <Icon className="w-4 h-4" />
+                                    ) : (
+                                        <Lock className="w-3.5 h-3.5" />
+                                    )}
+                                </div>
+                                <div>
+                                    <p className="text-sm font-bold text-[var(--text-primary)] leading-snug">
+                                        {a.title}
+                                    </p>
+                                    <p className="text-xs text-[var(--text-secondary)] mt-0.5 leading-snug">
+                                        {a.description}
+                                    </p>
                                 </div>
                             </div>
 
                             <div className="space-y-1.5">
                                 <div className="flex items-center justify-between text-[11px]">
                                     <span
-                                        className={`px-1.5 py-0.5 rounded border font-semibold ${tier.badge}`}
+                                        className={`px-1.5 py-0.5 rounded border font-mono font-semibold ${tier.badge}`}
                                     >
-                                        {tier.label} · +{a.points} XP
+                                        {tier.label} · +{a.points}
                                     </span>
-                                    <span className="font-mono font-semibold text-zinc-600 dark:text-zinc-300">
+                                    <span className="font-mono tabular-nums font-semibold text-[var(--text-secondary)]">
                                         {a.progress}/{a.target}
                                     </span>
                                 </div>
-                                <div className="h-1.5 w-full rounded-full bg-zinc-200/70 dark:bg-zinc-800 overflow-hidden">
+                                <div className="h-1.5 w-full rounded-full bg-[var(--border-subtle)] overflow-hidden">
                                     <div
                                         className={`h-full rounded-full transition-all duration-500 ${
-                                            a.unlocked ? tier.bar : 'bg-zinc-400 dark:bg-zinc-600'
+                                            a.unlocked
+                                                ? tier.bar
+                                                : 'bg-[var(--text-muted)]'
                                         }`}
                                         style={{ width: `${pct}%` }}
                                     />
@@ -204,7 +203,7 @@ export default function AchievementsCard({
             </div>
 
             {filtered.length === 0 && (
-                <p className="text-sm text-center text-zinc-500 dark:text-zinc-400 py-8">
+                <p className="text-xs text-center text-[var(--text-muted)] py-8">
                     No achievements match those filters.
                 </p>
             )}

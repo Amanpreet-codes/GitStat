@@ -1,24 +1,26 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header'
 import Providers from '@/components/Providers'
 import { getSafeSession } from './lib/authOptions'
 
-const geistSans = Geist({
-    variable: '--font-geist-sans',
+const spaceGrotesk = Space_Grotesk({
+    variable: '--font-space-grotesk',
     subsets: ['latin'],
+    weight: ['400', '500', '600', '700'],
 })
 
-const geistMono = Geist_Mono({
-    variable: '--font-geist-mono',
+const jetbrainsMono = JetBrains_Mono({
+    variable: '--font-jetbrains-mono',
     subsets: ['latin'],
+    weight: ['400', '500', '600', '700'],
 })
 
 export const metadata: Metadata = {
-    title: 'GitStat — Gamify Your GitHub Commits',
+    title: 'GitStat — Commit Training Log',
     description:
-        'Track GitHub commits across repos with streaks, gym-style ranks, goals, achievements, streak-break reminders, and interactive charts.',
+        'Track GitHub commits across repos with streaks, ranks, goals, achievements, streak-break reminders, and crisp analytics.',
 }
 
 export default async function RootLayout({
@@ -30,7 +32,7 @@ export default async function RootLayout({
     return (
         <html lang="en" suppressHydrationWarning>
             <body
-                className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col`}
+                className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-screen flex flex-col`}
             >
                 <Providers>
                     <Header

@@ -3,44 +3,82 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+    --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 :root {
-    --bg-canvas: #f6f7f9;
+    --bg-canvas: #f5f4f0;
     --bg-surface: #ffffff;
-    --bg-surface-muted: #f0f2f5;
-    --border-subtle: #e4e7ec;
-    --border-strong: #d0d5dd;
-    --text-primary: #101828;
-    --text-secondary: #475467;
-    --text-muted: #667085;
-    --accent: #10b981;
-    --accent-hover: #059669;
+    --bg-surface-muted: #eceae4;
+    --border-subtle: #dedbd3;
+    --border-strong: #c9c5bb;
+    --text-primary: #141413;
+    --text-secondary: #57534e;
+    --text-muted: #78716c;
+
+    /* Single disciplined accent: GitHub contribution green */
+    --accent: #1a7f37;
+    --accent-hover: #1f883d;
+    --accent-soft: rgba(26, 127, 55, 0.09);
+    --accent-border: rgba(26, 127, 55, 0.28);
+    --accent-fg: #ffffff;
+
+    /* Restrained semantic states */
+    --ok: #1a7f37;
+    --ok-soft: rgba(26, 127, 55, 0.09);
+    --ok-border: rgba(26, 127, 55, 0.28);
+    --warn: #9a6700;
+    --warn-soft: rgba(154, 103, 0, 0.1);
+    --warn-border: rgba(154, 103, 0, 0.3);
+    --danger: #a63232;
+    --danger-soft: rgba(166, 50, 50, 0.09);
+    --danger-border: rgba(166, 50, 50, 0.28);
+
+    /* Exact GitHub light contribution heatmap ramp */
     --heat-0: #ebedf0;
-    --heat-1: #a7f3d0;
-    --heat-2: #34d399;
-    --heat-3: #10b981;
-    --heat-4: #047857;
+    --heat-1: #9be9a8;
+    --heat-2: #40c463;
+    --heat-3: #30a14e;
+    --heat-4: #216e39;
+    --chart-grid: #e4e2dc;
+    --chart-secondary: #78716c;
 }
 
 .dark {
-    --bg-canvas: #09090b;
-    --bg-surface: #111114;
-    --bg-surface-muted: #18181c;
-    --border-subtle: #232329;
-    --border-strong: #32323b;
-    --text-primary: #fafafa;
-    --text-secondary: #a1a1aa;
-    --text-muted: #71717a;
-    --accent: #10b981;
-    --accent-hover: #34d399;
-    --heat-0: #1b1b21;
-    --heat-1: #064e3b;
-    --heat-2: #047857;
-    --heat-3: #10b981;
-    --heat-4: #34d399;
+    --bg-canvas: #0f0f0e;
+    --bg-surface: #161615;
+    --bg-surface-muted: #1f1f1d;
+    --border-subtle: #292826;
+    --border-strong: #3a3835;
+    --text-primary: #f2f0ec;
+    --text-secondary: #a39e95;
+    --text-muted: #757068;
+
+    --accent: #3fb950;
+    --accent-hover: #56d364;
+    --accent-soft: rgba(63, 185, 80, 0.13);
+    --accent-border: rgba(63, 185, 80, 0.34);
+    --accent-fg: #0d1117;
+
+    --ok: #3fb950;
+    --ok-soft: rgba(63, 185, 80, 0.12);
+    --ok-border: rgba(63, 185, 80, 0.3);
+    --warn: #d29922;
+    --warn-soft: rgba(210, 153, 34, 0.12);
+    --warn-border: rgba(210, 153, 34, 0.32);
+    --danger: #d96b6b;
+    --danger-soft: rgba(217, 107, 107, 0.12);
+    --danger-border: rgba(217, 107, 107, 0.3);
+
+    /* Exact GitHub dark contribution heatmap ramp */
+    --heat-0: #161b22;
+    --heat-1: #0e4429;
+    --heat-2: #006d32;
+    --heat-3: #26a641;
+    --heat-4: #39d353;
+    --chart-grid: #262523;
+    --chart-secondary: #8c877f;
 }
 
 html {
@@ -55,35 +93,28 @@ html.dark {
 body {
     background-color: var(--bg-canvas);
     color: var(--text-primary);
-    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
     transition:
         background-color 0.2s ease,
         color 0.2s ease;
 }
 
-.bg-grid-pattern {
-    background-image:
-        linear-gradient(to right, rgba(16, 24, 40, 0.045) 1px, transparent 1px),
-        linear-gradient(
-            to bottom,
-            rgba(16, 24, 40, 0.045) 1px,
-            transparent 1px
-        );
-    background-size: 40px 40px;
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
 }
 
-.dark .bg-grid-pattern {
-    background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(
-            to bottom,
-            rgba(255, 255, 255, 0.035) 1px,
-            transparent 1px
-        );
-    background-size: 40px 40px;
+.card-surface {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.875rem;
 }
 
-/* Subtle custom scrollbars */
+.card-muted {
+    background-color: var(--bg-surface-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.625rem;
+}
+
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -94,12 +125,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(113, 113, 122, 0.35);
+    background: rgba(120, 113, 108, 0.3);
     border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(113, 113, 122, 0.55);
+    background: rgba(120, 113, 108, 0.5);
 }
 
 @keyframes pulse-soft {
@@ -108,7 +139,7 @@ body {
         opacity: 1;
     }
     50% {
-        opacity: 0.72;
+        opacity: 0.68;
     }
 }
 

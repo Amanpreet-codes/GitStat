@@ -52,15 +52,15 @@ export default function InsightsChartsCard({
     const maxRepoCommits = Math.max(1, ...repoBreakdown.map((r) => r.count))
 
     return (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Peak Days Bar Chart */}
-            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-sm">
+            <div className="card-surface p-5">
                 <div className="mb-4">
-                    <h2 className="text-base font-bold text-zinc-900 dark:text-white">
+                    <h2 className="text-sm font-bold text-[var(--text-primary)]">
                         Peak Coding Days
                     </h2>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                        Which days of the week you push the hardest
+                    <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                        Strongest days of the week
                     </p>
                 </div>
 
@@ -72,20 +72,24 @@ export default function InsightsChartsCard({
                         >
                             <XAxis
                                 dataKey="short"
-                                tick={{ fontSize: 11, fill: 'currentColor' }}
+                                tick={{
+                                    fontSize: 11,
+                                    fill: 'var(--text-muted)',
+                                }}
                                 tickLine={false}
                                 axisLine={false}
-                                className="text-zinc-500 dark:text-zinc-400"
                             />
                             <YAxis
                                 allowDecimals={false}
-                                tick={{ fontSize: 11, fill: 'currentColor' }}
+                                tick={{
+                                    fontSize: 11,
+                                    fill: 'var(--text-muted)',
+                                }}
                                 tickLine={false}
                                 axisLine={false}
-                                className="text-zinc-500 dark:text-zinc-400"
                             />
                             <Tooltip
-                                cursor={{ fill: 'rgba(113,113,122,0.08)' }}
+                                cursor={{ fill: 'rgba(120,113,108,0.08)' }}
                                 content={({ active, payload }) => {
                                     if (!active || !payload?.length) return null
                                     const d = payload[0].payload as {
@@ -93,32 +97,32 @@ export default function InsightsChartsCard({
                                         count: number
                                     }
                                     return (
-                                        <div className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1.5 shadow-lg text-xs">
-                                            <p className="font-semibold text-zinc-900 dark:text-white">
+                                        <div className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 shadow-sm text-xs">
+                                            <p className="font-semibold text-[var(--text-primary)]">
                                                 {d.day}
                                             </p>
-                                            <p className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                                            <p className="font-mono tabular-nums text-[var(--accent)] font-bold">
                                                 {d.count} commits
                                             </p>
                                         </div>
                                     )
                                 }}
                             />
-                            <Bar dataKey="count" radius={[6, 6, 0, 0]}>
+                            <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                                 {streakStats.dayOfWeek.map((entry) => (
                                     <Cell
                                         key={entry.short}
                                         fill={
                                             entry.count === peakDayCount &&
                                             peakDayCount > 0
-                                                ? '#10b981'
-                                                : '#64748b'
+                                                ? 'var(--accent)'
+                                                : 'var(--chart-secondary)'
                                         }
                                         fillOpacity={
                                             entry.count === peakDayCount &&
                                             peakDayCount > 0
                                                 ? 1
-                                                : 0.45
+                                                : 0.4
                                         }
                                     />
                                 ))}
@@ -129,24 +133,23 @@ export default function InsightsChartsCard({
             </div>
 
             {/* Language Mix */}
-            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-sm flex flex-col justify-between">
+            <div className="card-surface p-5 flex flex-col justify-between">
                 <div>
-                    <h2 className="text-base font-bold text-zinc-900 dark:text-white">
+                    <h2 className="text-sm font-bold text-[var(--text-primary)]">
                         Language Mix
                     </h2>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                        Primary languages across {repos.length} repositories
+                    <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                        Across {repos.length} repositories
                     </p>
                 </div>
 
                 {languages.length === 0 ? (
-                    <p className="text-sm text-zinc-500 dark:text-zinc-400 py-10 text-center">
+                    <p className="text-xs text-[var(--text-muted)] py-10 text-center">
                         No language metadata found.
                     </p>
                 ) : (
                     <div className="space-y-4 mt-4">
-                        {/* Stacked bar */}
-                        <div className="h-3 w-full rounded-full overflow-hidden flex bg-zinc-100 dark:bg-zinc-800">
+                        <div className="h-2.5 w-full rounded-full overflow-hidden flex bg-[var(--bg-surface-muted)]">
                             {languages.map((lang) => (
                                 <div
                                     key={lang.name}
@@ -159,22 +162,22 @@ export default function InsightsChartsCard({
                             ))}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                             {languages.map((lang) => (
                                 <div
                                     key={lang.name}
                                     className="flex items-center justify-between text-xs"
                                 >
-                                    <span className="flex items-center gap-2 text-zinc-700 dark:text-zinc-300 font-medium truncate">
+                                    <span className="flex items-center gap-2 text-[var(--text-secondary)] font-medium truncate">
                                         <span
-                                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                                            className="w-2 h-2 rounded-full shrink-0"
                                             style={{
                                                 backgroundColor: lang.color,
                                             }}
                                         />
                                         {lang.name}
                                     </span>
-                                    <span className="font-mono font-semibold text-zinc-500 dark:text-zinc-400">
+                                    <span className="font-mono tabular-nums font-semibold text-[var(--text-primary)]">
                                         {lang.percent}%
                                     </span>
                                 </div>
@@ -185,27 +188,27 @@ export default function InsightsChartsCard({
             </div>
 
             {/* Commits by Repository */}
-            <div className="lg:col-span-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-sm">
+            <div className="lg:col-span-2 card-surface p-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
-                        <h2 className="text-base font-bold text-zinc-900 dark:text-white">
+                        <h2 className="text-sm font-bold text-[var(--text-primary)]">
                             Repository Leaderboard
                         </h2>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                            Commits distributed across your active repos
+                        <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                            Commits across active repositories
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 p-0.5 self-start">
+                    <div className="flex items-center gap-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-0.5 self-start">
                         {WINDOWS.map((w) => (
                             <button
                                 key={w.label}
                                 type="button"
                                 onClick={() => setRepoDays(w.days)}
-                                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                                className={`px-2.5 py-1 rounded text-xs font-mono font-semibold transition cursor-pointer ${
                                     repoDays === w.days
-                                        ? 'bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white shadow-xs'
-                                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                                        ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)]'
+                                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                                 }`}
                             >
                                 {w.label}
@@ -215,7 +218,7 @@ export default function InsightsChartsCard({
                 </div>
 
                 {repoBreakdown.length === 0 ? (
-                    <p className="text-sm text-zinc-500 dark:text-zinc-400 py-8 text-center">
+                    <p className="text-xs text-[var(--text-muted)] py-8 text-center">
                         No commits logged in this window.
                     </p>
                 ) : (
@@ -224,8 +227,8 @@ export default function InsightsChartsCard({
                             <div key={r.repo} className="space-y-1.5">
                                 <div className="flex items-center justify-between gap-3 text-xs">
                                     <div className="flex items-center gap-2 min-w-0">
-                                        <span className="font-mono text-[11px] text-zinc-400 w-4 shrink-0">
-                                            #{idx + 1}
+                                        <span className="font-mono text-[11px] text-[var(--text-muted)] w-5 shrink-0">
+                                            {String(idx + 1).padStart(2, '0')}
                                         </span>
                                         <span
                                             className="w-2 h-2 rounded-full shrink-0"
@@ -236,25 +239,25 @@ export default function InsightsChartsCard({
                                                     ),
                                             }}
                                         />
-                                        <span className="font-semibold text-zinc-900 dark:text-white truncate">
+                                        <span className="font-semibold text-[var(--text-primary)] truncate">
                                             {r.repo}
                                         </span>
                                         {r.language && (
-                                            <span className="hidden sm:inline text-[11px] text-zinc-400">
+                                            <span className="hidden sm:inline text-[11px] text-[var(--text-muted)]">
                                                 {r.language}
                                             </span>
                                         )}
                                     </div>
                                     <div className="flex items-center gap-3 shrink-0">
                                         {r.stars > 0 && (
-                                            <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-zinc-400 font-mono">
-                                                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                                            <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] font-mono tabular-nums">
+                                                <Star className="w-3 h-3" />
                                                 {r.stars}
                                             </span>
                                         )}
-                                        <span className="font-mono font-bold text-zinc-900 dark:text-white w-16 text-right">
+                                        <span className="font-mono tabular-nums font-bold text-[var(--text-primary)] w-20 text-right">
                                             {r.count}{' '}
-                                            <span className="text-zinc-400 font-normal">
+                                            <span className="text-[var(--text-muted)] font-normal">
                                                 {r.count === 1
                                                     ? 'commit'
                                                     : 'commits'}
@@ -262,14 +265,17 @@ export default function InsightsChartsCard({
                                         </span>
                                     </div>
                                 </div>
-                                <div className="h-2 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                                <div className="h-1.5 w-full rounded-full bg-[var(--bg-surface-muted)] overflow-hidden">
                                     <div
                                         className="h-full rounded-full transition-all duration-500"
                                         style={{
                                             width: `${Math.max(4, Math.round((r.count / maxRepoCommits) * 100))}%`,
-                                            backgroundColor: getLanguageColor(
-                                                r.language
-                                            ),
+                                            backgroundColor:
+                                                idx === 0
+                                                    ? 'var(--accent)'
+                                                    : getLanguageColor(
+                                                          r.language
+                                                      ),
                                         }}
                                     />
                                 </div>

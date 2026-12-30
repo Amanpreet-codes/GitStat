@@ -42,18 +42,18 @@ export default function CommitsLineChart({
     const avgPerDay = (totalInRange / days).toFixed(1)
 
     return (
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm">
+        <div className="card-surface p-5 sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                 <div>
-                    <h2 className="text-base font-bold text-zinc-900 dark:text-white">
-                        Commit Volume Over Time
+                    <h2 className="text-sm font-bold text-[var(--text-primary)]">
+                        Commit Volume
                     </h2>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                        <span className="font-mono font-semibold text-zinc-900 dark:text-white">
+                    <p className="text-xs text-[var(--text-muted)] mt-0.5 tabular-nums">
+                        <span className="font-mono font-semibold text-[var(--text-primary)]">
                             {totalInRange}
                         </span>{' '}
                         commits ·{' '}
-                        <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                        <span className="font-mono font-semibold text-[var(--accent)]">
                             {avgPerDay}/day
                         </span>{' '}
                         average
@@ -64,25 +64,25 @@ export default function CommitsLineChart({
                     <button
                         type="button"
                         onClick={() => setShowAvg((v) => !v)}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-md text-xs font-mono font-medium border transition cursor-pointer ${
                             showAvg
-                                ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300'
-                                : 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                                ? 'border-[var(--border-strong)] bg-[var(--bg-surface-muted)] text-[var(--text-primary)]'
+                                : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                         }`}
                     >
-                        7d Avg
+                        7d avg
                     </button>
 
-                    <div className="flex items-center gap-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 p-0.5">
+                    <div className="flex items-center gap-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-0.5">
                         {RANGES.map((r) => (
                             <button
                                 key={r.days}
                                 type="button"
                                 onClick={() => setDays(r.days)}
-                                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                                className={`px-2.5 py-1 rounded text-xs font-mono font-semibold transition cursor-pointer ${
                                     days === r.days
-                                        ? 'bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white shadow-xs'
-                                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                                        ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)]'
+                                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                                 }`}
                             >
                                 {r.label}
@@ -93,7 +93,7 @@ export default function CommitsLineChart({
             </div>
 
             {series.length === 0 ? (
-                <div className="flex items-center justify-center h-64 text-sm text-zinc-500 dark:text-zinc-400">
+                <div className="flex items-center justify-center h-64 text-sm text-[var(--text-muted)]">
                     No commit data available
                 </div>
             ) : (
@@ -103,46 +103,29 @@ export default function CommitsLineChart({
                             data={series}
                             margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
                         >
-                            <defs>
-                                <linearGradient
-                                    id="gitstatAreaFill"
-                                    x1="0"
-                                    y1="0"
-                                    x2="0"
-                                    y2="1"
-                                >
-                                    <stop
-                                        offset="5%"
-                                        stopColor="#10b981"
-                                        stopOpacity={0.32}
-                                    />
-                                    <stop
-                                        offset="95%"
-                                        stopColor="#10b981"
-                                        stopOpacity={0.02}
-                                    />
-                                </linearGradient>
-                            </defs>
                             <CartesianGrid
                                 strokeDasharray="3 3"
                                 vertical={false}
-                                stroke="currentColor"
-                                className="text-zinc-200 dark:text-zinc-800"
+                                stroke="var(--chart-grid)"
                             />
                             <XAxis
                                 dataKey="label"
-                                tick={{ fontSize: 11, fill: 'currentColor' }}
+                                tick={{
+                                    fontSize: 11,
+                                    fill: 'var(--text-muted)',
+                                }}
                                 tickLine={false}
                                 axisLine={false}
                                 minTickGap={24}
-                                className="text-zinc-500 dark:text-zinc-400"
                             />
                             <YAxis
-                                tick={{ fontSize: 11, fill: 'currentColor' }}
+                                tick={{
+                                    fontSize: 11,
+                                    fill: 'var(--text-muted)',
+                                }}
                                 allowDecimals={false}
                                 tickLine={false}
                                 axisLine={false}
-                                className="text-zinc-500 dark:text-zinc-400"
                             />
                             <Tooltip
                                 content={({ active, payload }) => {
@@ -153,20 +136,20 @@ export default function CommitsLineChart({
                                         avg7: number
                                     }
                                     return (
-                                        <div className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white/95 dark:bg-zinc-900/95 backdrop-blur px-3 py-2 shadow-lg text-xs">
-                                            <p className="font-semibold text-zinc-900 dark:text-white mb-1">
+                                        <div className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs shadow-sm">
+                                            <p className="font-semibold text-[var(--text-primary)] mb-1">
                                                 {pt.label}
                                             </p>
-                                            <p className="flex items-center justify-between gap-4 text-zinc-600 dark:text-zinc-300">
+                                            <p className="flex items-center justify-between gap-4 text-[var(--text-secondary)]">
                                                 <span>Commits</span>
-                                                <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                                                <span className="font-mono font-bold tabular-nums text-[var(--accent)]">
                                                     {pt.count}
                                                 </span>
                                             </p>
                                             {showAvg && (
-                                                <p className="flex items-center justify-between gap-4 text-zinc-600 dark:text-zinc-300 mt-0.5">
+                                                <p className="flex items-center justify-between gap-4 text-[var(--text-secondary)] mt-0.5">
                                                     <span>7d avg</span>
-                                                    <span className="font-mono font-bold text-cyan-600 dark:text-cyan-400">
+                                                    <span className="font-mono font-bold tabular-nums text-[var(--text-primary)]">
                                                         {pt.avg7}
                                                     </span>
                                                 </p>
@@ -178,17 +161,22 @@ export default function CommitsLineChart({
                             <Area
                                 type="monotone"
                                 dataKey="count"
-                                stroke="#10b981"
-                                strokeWidth={2.2}
-                                fill="url(#gitstatAreaFill)"
-                                activeDot={{ r: 5, strokeWidth: 0, fill: '#10b981' }}
+                                stroke="var(--accent)"
+                                strokeWidth={2}
+                                fill="var(--accent)"
+                                fillOpacity={0.08}
+                                activeDot={{
+                                    r: 4,
+                                    strokeWidth: 0,
+                                    fill: 'var(--accent)',
+                                }}
                             />
                             {showAvg && (
                                 <Line
                                     type="monotone"
                                     dataKey="avg7"
-                                    stroke="#06b6d4"
-                                    strokeWidth={1.8}
+                                    stroke="var(--chart-secondary)"
+                                    strokeWidth={1.5}
                                     strokeDasharray="4 4"
                                     dot={false}
                                 />

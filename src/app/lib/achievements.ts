@@ -241,30 +241,26 @@ export function computeAchievements(stats: Stats): Achievement[] {
 
 export const TIER_STYLES: Record<
     AchievementTier,
-    { label: string; badge: string; ring: string; bar: string }
+    { label: string; badge: string; bar: string }
 > = {
     bronze: {
         label: 'Bronze',
-        badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
-        ring: 'ring-amber-500/30',
-        bar: 'bg-amber-500',
+        badge: 'bg-[#a16236]/10 text-[#8a4f26] dark:text-[#d59a6e] border-[#a16236]/25',
+        bar: 'bg-[#a16236]',
     },
     silver: {
         label: 'Silver',
-        badge: 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-400/30',
-        ring: 'ring-slate-400/30',
-        bar: 'bg-slate-400',
+        badge: 'bg-[#78716c]/10 text-[#57534e] dark:text-[#c7c2ba] border-[#78716c]/25',
+        bar: 'bg-[#78716c]',
     },
     gold: {
         label: 'Gold',
-        badge: 'bg-yellow-500/15 text-yellow-700 dark:text-yellow-300 border-yellow-500/30',
-        ring: 'ring-yellow-500/30',
-        bar: 'bg-yellow-500',
+        badge: 'bg-[#b08938]/12 text-[#876722] dark:text-[#dcba6c] border-[#b08938]/28',
+        bar: 'bg-[#b08938]',
     },
     diamond: {
-        label: 'Diamond',
-        badge: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-400/30',
-        ring: 'ring-cyan-400/30',
-        bar: 'bg-cyan-400',
+        label: 'Elite',
+        badge: 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent-border)]',
+        bar: 'bg-[var(--accent)]',
     },
 }

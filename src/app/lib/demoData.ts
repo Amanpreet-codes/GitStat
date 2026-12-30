@@ -146,7 +146,7 @@ const COMMIT_MESSAGES: Record<string, string[]> = {
         'chore: clean up notebook visualization helpers',
     ],
     'ui-tokens': [
-        'feat: add emerald and amber semantic contrast scales',
+        'feat: add neutral stone and GitHub green contrast scales',
         'fix: align dark surface tokens across browsers',
         'docs: add Tailwind v4 usage snippet',
     ],

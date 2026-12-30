@@ -78,12 +78,12 @@ export default function StreakReminderBanner({
                     )
                 } else {
                     new Notification('GitStat Streak Reminder Active', {
-                        body: `We'll help protect your ${streakStats.currentStreak}-day streak!`,
+                        body: `We'll help protect your ${streakStats.currentStreak}-day streak.`,
                     })
-                    setNotifStatus('Browser notifications enabled!')
+                    setNotifStatus('Browser notifications enabled.')
                 }
             } else if (Notification.permission === 'granted') {
-                setNotifStatus('Browser notifications enabled!')
+                setNotifStatus('Browser notifications enabled.')
             } else {
                 setNotifStatus('In-app streak warning enabled.')
             }
@@ -101,22 +101,20 @@ export default function StreakReminderBanner({
 
     if (streakStats.committedToday) {
         return (
-            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-xl border border-[var(--ok-border)] bg-[var(--ok-soft)] px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
-                        <CheckCircle2 className="w-5 h-5" />
-                    </div>
+                    <CheckCircle2 className="w-5 h-5 text-[var(--ok)] shrink-0" />
                     <div>
-                        <p className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
-                            Streak locked in for today! ({streakStats.currentStreak}{' '}
+                        <p className="text-sm font-bold text-[var(--text-primary)]">
+                            Streak locked in for today ({streakStats.currentStreak}{' '}
                             {streakStats.currentStreak === 1 ? 'day' : 'days'})
                         </p>
-                        <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80">
+                        <p className="text-xs text-[var(--text-secondary)] tabular-nums">
                             {streakStats.commitsToday}{' '}
                             {streakStats.commitsToday === 1
                                 ? 'commit'
                                 : 'commits'}{' '}
-                            logged today · {streakStats.streakShields} streak{' '}
+                            logged today · {streakStats.streakShields}{' '}
                             {streakStats.streakShields === 1
                                 ? 'shield'
                                 : 'shields'}{' '}
@@ -125,48 +123,44 @@ export default function StreakReminderBanner({
                     </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                    {isDemo && onSimulateCommit && (
-                        <button
-                            type="button"
-                            onClick={onSimulateCommit}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer"
-                        >
-                            <Plus className="w-3.5 h-3.5" />
-                            Log Another Rep
-                        </button>
-                    )}
-                </div>
+                {isDemo && onSimulateCommit && (
+                    <button
+                        type="button"
+                        onClick={onSimulateCommit}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:opacity-90 transition cursor-pointer shrink-0"
+                    >
+                        <Plus className="w-3.5 h-3.5" />
+                        Log Another Rep
+                    </button>
+                )}
             </div>
         )
     }
 
     if (streakStats.streakAtRisk) {
         return (
-            <div className="rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 sm:px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="rounded-xl border border-[var(--warn-border)] bg-[var(--warn-soft)] px-4 sm:px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex items-start sm:items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 animate-pulse-soft">
-                        <Flame className="w-5 h-5 fill-amber-500/40" />
-                    </div>
+                    <Flame className="w-5 h-5 text-[var(--warn)] shrink-0 animate-pulse-soft mt-0.5 sm:mt-0" />
                     <div>
                         <div className="flex flex-wrap items-center gap-2">
-                            <p className="text-sm font-bold text-amber-900 dark:text-amber-200">
-                                Don&apos;t lose your{' '}
-                                {streakStats.currentStreak}-day streak!
+                            <p className="text-sm font-bold text-[var(--text-primary)]">
+                                Don&apos;t break your{' '}
+                                {streakStats.currentStreak}-day streak
                             </p>
-                            <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200">
+                            <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--warn-border)] text-[var(--warn)] tabular-nums">
                                 {timeLeft} left (UTC)
                             </span>
                             {streakStats.streakShields > 0 && (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/60 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300 border border-amber-500/20">
-                                    <Shield className="w-3 h-3 text-cyan-500" />
+                                <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                                    <Shield className="w-3 h-3" />
                                     {streakStats.streakShields} shield ready
                                 </span>
                             )}
                         </div>
-                        <p className="text-xs text-amber-800/80 dark:text-amber-200/80 mt-0.5">
+                        <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                             {notifStatus ??
-                                'Ship at least 1 commit before midnight UTC to extend your streak and earn +15 streak bonus XP.'}
+                                'Ship 1 commit before midnight UTC to extend your streak and earn +15 bonus XP.'}
                         </p>
                     </div>
                 </div>
@@ -175,15 +169,11 @@ export default function StreakReminderBanner({
                     <button
                         type="button"
                         onClick={toggleReminder}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-                            reminderEnabled
-                                ? 'border-amber-500/40 bg-amber-500/20 text-amber-900 dark:text-amber-200'
-                                : 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800'
-                        }`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] transition cursor-pointer"
                     >
                         {reminderEnabled ? (
                             <>
-                                <BellRing className="w-3.5 h-3.5" />
+                                <BellRing className="w-3.5 h-3.5 text-[var(--warn)]" />
                                 Reminder On
                             </>
                         ) : (
@@ -198,7 +188,7 @@ export default function StreakReminderBanner({
                         <button
                             type="button"
                             onClick={onSimulateCommit}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 transition shadow-sm cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-fg)] transition cursor-pointer"
                         >
                             <Plus className="w-3.5 h-3.5" />
                             Simulate Today&apos;s Commit
@@ -210,18 +200,16 @@ export default function StreakReminderBanner({
     }
 
     return (
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="card-surface px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 shrink-0">
-                    <Flame className="w-5 h-5" />
-                </div>
+                <Flame className="w-5 h-5 text-[var(--text-muted)] shrink-0" />
                 <div>
-                    <p className="text-sm font-bold text-zinc-900 dark:text-white">
+                    <p className="text-sm font-bold text-[var(--text-primary)]">
                         Ready to start a new streak?
                     </p>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                        Log 1 commit today to kick off Day 1. Your personal best
-                        is {streakStats.longestStreak} days.
+                    <p className="text-xs text-[var(--text-muted)]">
+                        Log 1 commit today to start Day 1. Personal best:{' '}
+                        {streakStats.longestStreak} days.
                     </p>
                 </div>
             </div>
@@ -229,7 +217,7 @@ export default function StreakReminderBanner({
                 <button
                     type="button"
                     onClick={onSimulateCommit}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-fg)] transition cursor-pointer"
                 >
                     <Plus className="w-3.5 h-3.5" />
                     Log Commit

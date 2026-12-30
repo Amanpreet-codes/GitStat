@@ -104,7 +104,13 @@ export default function DashboardClient({
                 lateNightCommits: streakStats.lateNightCommits,
                 earlyBirdCommits: streakStats.earlyBirdCommits,
             }),
-        [allCommits.length, streakStats, initialData.repos.length, totalStars, languagesCount]
+        [
+            allCommits.length,
+            streakStats,
+            initialData.repos.length,
+            totalStars,
+            languagesCount,
+        ]
     )
 
     const rank = useMemo(
@@ -116,7 +122,13 @@ export default function DashboardClient({
                 repoCount: initialData.repos.length,
                 totalStars,
             }),
-        [allCommits.length, streakStats, achievements, initialData.repos.length, totalStars]
+        [
+            allCommits.length,
+            streakStats,
+            achievements,
+            initialData.repos.length,
+            totalStars,
+        ]
     )
 
     const handleSimulateCommit = () => {
@@ -145,15 +157,15 @@ export default function DashboardClient({
         setExtraCommits((prev) => [fake, ...prev])
         setToast(
             extraCommits.length === 0
-                ? 'Commit logged! +10 XP and your streak is now locked in!'
-                : `Commit logged! +10 XP (${extraCommits.length + 1} demo reps today)`
+                ? 'Commit logged · +10 XP · Streak locked in'
+                : `Commit logged · +10 XP (${extraCommits.length + 1} today)`
         )
         setTimeout(() => setToast(null), 3200)
     }
 
     const handleResetDemo = () => {
         setExtraCommits([])
-        setToast('Demo reset to streak-at-risk state.')
+        setToast('Demo reset to streak-at-risk state')
         setTimeout(() => setToast(null), 2200)
     }
 
@@ -179,29 +191,29 @@ export default function DashboardClient({
     ]
 
     return (
-        <div className="min-h-[calc(100vh-4rem)] bg-[var(--bg-canvas)] py-6 sm:py-8">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="min-h-[calc(100vh-3.5rem)] bg-[var(--bg-canvas)] py-6 sm:py-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
                 {/* Demo mode ribbon */}
                 {isDemo && (
-                    <div className="rounded-2xl border border-indigo-500/25 bg-indigo-500/10 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div className="flex items-center gap-2 text-xs text-indigo-900 dark:text-indigo-200">
-                            <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
-                                Demo Mode
+                    <div className="card-surface px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--text-primary)] text-[var(--bg-canvas)] shrink-0">
+                                Demo
                             </span>
                             <span>
-                                Exploring interactive sample data for{' '}
-                                <strong className="font-mono">
+                                Sample data for{' '}
+                                <strong className="font-mono text-[var(--text-primary)]">
                                     @{initialData.user.login}
                                 </strong>
-                                . Try logging a commit to watch streaks, XP &
-                                goals update live!
+                                . Log a commit to watch streaks, XP &amp; goals
+                                update live.
                             </span>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                             <button
                                 type="button"
                                 onClick={handleSimulateCommit}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-fg)] text-xs font-semibold transition cursor-pointer"
                             >
                                 <Plus className="w-3.5 h-3.5" />
                                 +1 Commit
@@ -210,7 +222,7 @@ export default function DashboardClient({
                                 <button
                                     type="button"
                                     onClick={handleResetDemo}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-500/30 bg-white/70 dark:bg-zinc-900/70 text-indigo-900 dark:text-indigo-200 text-xs font-medium hover:bg-white dark:hover:bg-zinc-900 transition cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-medium transition cursor-pointer"
                                 >
                                     <RotateCcw className="w-3 h-3" />
                                     Reset
@@ -218,7 +230,7 @@ export default function DashboardClient({
                             )}
                             <Link
                                 href="/signin"
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white text-xs font-semibold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] text-xs font-semibold hover:bg-[var(--bg-surface-muted)] transition"
                             >
                                 <GitHubIcon className="w-3 h-3" />
                                 {oauthConfigured ? 'Sign In' : 'Connect'}
@@ -227,30 +239,28 @@ export default function DashboardClient({
                     </div>
                 )}
 
-                {/* Toast feedback */}
                 {toast && (
-                    <div className="fixed bottom-5 right-5 z-50 rounded-xl border border-emerald-500/40 bg-zinc-900 text-white px-4 py-2.5 shadow-2xl text-xs font-semibold flex items-center gap-2">
-                        <Zap className="w-4 h-4 text-emerald-400" />
+                    <div className="fixed bottom-5 right-5 z-50 rounded-lg border border-[var(--border-strong)] bg-[#141413] text-[#f2f0ec] px-4 py-2.5 shadow-lg text-xs font-mono font-medium flex items-center gap-2">
+                        <Zap className="w-3.5 h-3.5 text-[#3fb950]" />
                         {toast}
                     </div>
                 )}
 
-                {/* Top heading */}
+                {/* Heading + Tabs */}
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
+                        <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[var(--text-primary)]">
                             Welcome back,{' '}
                             {initialData.user.name?.split(' ')[0] ??
                                 initialData.user.login}
                         </h1>
-                        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-                            Your GitHub training log, streaks, rank progress &
-                            repository analytics.
+                        <p className="text-xs text-[var(--text-muted)] mt-1">
+                            Streaks, rank progress, goals &amp; repository
+                            activity.
                         </p>
                     </div>
 
-                    {/* Tabs */}
-                    <div className="flex items-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-1 overflow-x-auto max-w-full">
+                    <div className="flex items-center gap-0.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 overflow-x-auto max-w-full">
                         {tabs.map((t) => {
                             const Icon = t.icon
                             const active = activeTab === t.key
@@ -259,10 +269,10 @@ export default function DashboardClient({
                                     key={t.key}
                                     type="button"
                                     onClick={() => setActiveTab(t.key)}
-                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                                         active
-                                            ? 'bg-emerald-600 dark:bg-emerald-500 text-white dark:text-zinc-950 shadow-xs'
-                                            : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                                            ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
+                                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]'
                                     }`}
                                 >
                                     <Icon className="w-3.5 h-3.5" />
@@ -273,17 +283,16 @@ export default function DashboardClient({
                     </div>
                 </div>
 
-                {/* Streak Reminder Banner */}
+                {/* Streak Reminder */}
                 <StreakReminderBanner
                     streakStats={streakStats}
                     isDemo={isDemo}
                     onSimulateCommit={handleSimulateCommit}
                 />
 
-                {/* Main Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    {/* Sidebar */}
-                    <aside className="lg:col-span-4 xl:col-span-3 space-y-5 lg:sticky lg:top-22">
+                {/* Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <aside className="lg:col-span-4 xl:col-span-3 space-y-4 lg:sticky lg:top-20">
                         <ProfileCard
                             user={initialData.user}
                             repoCount={initialData.repos.length}
@@ -293,45 +302,40 @@ export default function DashboardClient({
                         <GoalsCard streakStats={streakStats} />
                     </aside>
 
-                    {/* Content */}
-                    <section className="lg:col-span-8 xl:col-span-9 space-y-5 min-w-0">
+                    <section className="lg:col-span-8 xl:col-span-9 space-y-4 min-w-0">
                         {/* KPI Row */}
-                        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
-                            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 shadow-sm">
-                                <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 mb-2">
-                                    <span className="font-medium">
-                                        Current Streak
-                                    </span>
-                                    <Flame className="w-4 h-4 text-orange-500" />
+                        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+                            <div className="card-surface p-4">
+                                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                                    <span>Streak</span>
+                                    <Flame className="w-3.5 h-3.5 text-[var(--accent)]" />
                                 </div>
-                                <p className="text-3xl font-black font-mono tracking-tight text-zinc-900 dark:text-white">
+                                <p className="text-3xl font-bold font-mono tabular-nums tracking-tight text-[var(--text-primary)]">
                                     {streakStats.currentStreak}
-                                    <span className="text-base font-semibold text-zinc-400 ml-1">
+                                    <span className="text-base font-medium text-[var(--text-muted)] ml-0.5">
                                         d
                                     </span>
                                 </p>
-                                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">
+                                <p className="text-[11px] text-[var(--text-muted)] mt-1 tabular-nums">
                                     Best: {streakStats.longestStreak} days
                                 </p>
                             </div>
 
-                            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 shadow-sm">
-                                <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 mb-2">
-                                    <span className="font-medium">
-                                        Last 7 Days
-                                    </span>
-                                    <Zap className="w-4 h-4 text-emerald-500" />
+                            <div className="card-surface p-4">
+                                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                                    <span>Last 7d</span>
+                                    <Zap className="w-3.5 h-3.5" />
                                 </div>
-                                <p className="text-3xl font-black font-mono tracking-tight text-zinc-900 dark:text-white">
+                                <p className="text-3xl font-bold font-mono tabular-nums tracking-tight text-[var(--text-primary)]">
                                     {streakStats.currentWeekCommits}
                                 </p>
                                 <p className="text-[11px] mt-1 flex items-center gap-1">
-                                    {weekDelta !== null ? (
+                                    {weekDelta !== null && (
                                         <span
-                                            className={`inline-flex items-center font-mono font-semibold ${
+                                            className={`inline-flex items-center font-mono tabular-nums font-semibold ${
                                                 weekDelta >= 0
-                                                    ? 'text-emerald-600 dark:text-emerald-400'
-                                                    : 'text-rose-500'
+                                                    ? 'text-[var(--ok)]'
+                                                    : 'text-[var(--danger)]'
                                             }`}
                                         >
                                             {weekDelta >= 0 ? (
@@ -341,30 +345,28 @@ export default function DashboardClient({
                                             )}
                                             {Math.abs(weekDelta)}%
                                         </span>
-                                    ) : null}
-                                    <span className="text-zinc-500 dark:text-zinc-400">
+                                    )}
+                                    <span className="text-[var(--text-muted)]">
                                         vs prev 7d
                                     </span>
                                 </p>
                             </div>
 
-                            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 shadow-sm">
-                                <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 mb-2">
-                                    <span className="font-medium">
-                                        Last 30 Days
-                                    </span>
-                                    <FolderGit2 className="w-4 h-4 text-cyan-500" />
+                            <div className="card-surface p-4">
+                                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                                    <span>Last 30d</span>
+                                    <FolderGit2 className="w-3.5 h-3.5" />
                                 </div>
-                                <p className="text-3xl font-black font-mono tracking-tight text-zinc-900 dark:text-white">
+                                <p className="text-3xl font-bold font-mono tabular-nums tracking-tight text-[var(--text-primary)]">
                                     {streakStats.currentMonthCommits}
                                 </p>
                                 <p className="text-[11px] mt-1 flex items-center gap-1">
-                                    {monthDelta !== null ? (
+                                    {monthDelta !== null && (
                                         <span
-                                            className={`inline-flex items-center font-mono font-semibold ${
+                                            className={`inline-flex items-center font-mono tabular-nums font-semibold ${
                                                 monthDelta >= 0
-                                                    ? 'text-emerald-600 dark:text-emerald-400'
-                                                    : 'text-rose-500'
+                                                    ? 'text-[var(--ok)]'
+                                                    : 'text-[var(--danger)]'
                                             }`}
                                         >
                                             {monthDelta >= 0 ? (
@@ -374,28 +376,26 @@ export default function DashboardClient({
                                             )}
                                             {Math.abs(monthDelta)}%
                                         </span>
-                                    ) : null}
-                                    <span className="text-zinc-500 dark:text-zinc-400">
+                                    )}
+                                    <span className="text-[var(--text-muted)]">
                                         vs prev 30d
                                     </span>
                                 </p>
                             </div>
 
-                            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 shadow-sm">
-                                <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 mb-2">
-                                    <span className="font-medium">
-                                        Achievements
-                                    </span>
-                                    <Trophy className="w-4 h-4 text-amber-500" />
+                            <div className="card-surface p-4">
+                                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                                    <span>Badges</span>
+                                    <Trophy className="w-3.5 h-3.5" />
                                 </div>
-                                <p className="text-3xl font-black font-mono tracking-tight text-zinc-900 dark:text-white">
+                                <p className="text-3xl font-bold font-mono tabular-nums tracking-tight text-[var(--text-primary)]">
                                     {unlockedCount}
-                                    <span className="text-base font-semibold text-zinc-400">
+                                    <span className="text-base font-medium text-[var(--text-muted)]">
                                         /{achievements.length}
                                     </span>
                                 </p>
-                                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1 font-mono">
-                                    {rank.totalXp.toLocaleString()} total XP
+                                <p className="text-[11px] text-[var(--text-muted)] mt-1 font-mono tabular-nums">
+                                    {rank.totalXp.toLocaleString()} XP
                                 </p>
                             </div>
                         </div>

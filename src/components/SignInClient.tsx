@@ -22,7 +22,7 @@ const ERROR_MESSAGES: Record<string, { title: string; detail: string }> = {
     },
     OAuthCallback: {
         title: 'GitHub callback failed',
-        detail: 'Verify your Authorization callback URL in GitHub OAuth settings matches http://localhost:3000/api/auth/callback/github and that GITHUB_SECRET is exact.',
+        detail: 'Verify your Authorization callback URL in GitHub OAuth settings matches your domain and that GITHUB_SECRET is exact.',
     },
     OAuthSignin: {
         title: 'Could not start GitHub sign-in',
@@ -38,7 +38,7 @@ const ERROR_MESSAGES: Record<string, { title: string; detail: string }> = {
     },
     Default: {
         title: 'Sign-in could not be completed',
-        detail: 'Check your GitHub OAuth app credentials in .env.local, or explore the full interactive Demo Mode right now.',
+        detail: 'Check your GitHub OAuth app credentials, or explore the full interactive Demo Mode right now.',
     },
 }
 
@@ -82,33 +82,33 @@ export default function SignInClient({
     }
 
     return (
-        <div className="min-h-[calc(100vh-4rem)] bg-grid-pattern flex items-center justify-center px-4 py-12">
-            <div className="w-full max-w-lg space-y-6">
-                <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl shadow-zinc-900/5 dark:shadow-black/40 p-6 sm:p-8">
+        <div className="min-h-[calc(100vh-3.5rem)] flex items-center justify-center px-4 py-12">
+            <div className="w-full max-w-md space-y-5">
+                <div className="card-surface p-6 sm:p-8">
                     <div className="flex items-center gap-3 mb-6">
-                        <BrandMark className="w-10 h-10" />
+                        <BrandMark className="w-9 h-9" />
                         <div>
-                            <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
-                                Connect GitHub to GitStat
+                            <h1 className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
+                                Connect GitHub
                             </h1>
-                            <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                                Sync your real commits, streaks, ranks & goals.
+                            <p className="text-xs text-[var(--text-muted)]">
+                                Sync commits, streaks, ranks &amp; goals.
                             </p>
                         </div>
                     </div>
 
                     {errorInfo && (
-                        <div className="mb-5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 flex items-start gap-3">
-                            <AlertTriangle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
-                            <div className="text-sm">
-                                <p className="font-semibold text-rose-700 dark:text-rose-300">
+                        <div className="mb-5 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-soft)] p-3.5 flex items-start gap-2.5">
+                            <AlertTriangle className="w-4 h-4 text-[var(--danger)] shrink-0 mt-0.5" />
+                            <div className="text-xs space-y-1">
+                                <p className="font-semibold text-[var(--danger)]">
                                     {errorInfo.title}
                                 </p>
-                                <p className="text-rose-700/80 dark:text-rose-200/80 mt-0.5">
+                                <p className="text-[var(--text-secondary)] leading-relaxed">
                                     {errorHint || errorInfo.detail}
                                 </p>
                                 {errorCode && (
-                                    <p className="font-mono text-xs text-rose-600/70 dark:text-rose-300/70 mt-1">
+                                    <p className="font-mono text-[11px] text-[var(--text-muted)]">
                                         code: {errorCode}
                                     </p>
                                 )}
@@ -117,37 +117,37 @@ export default function SignInClient({
                     )}
 
                     {!oauthConfigured ? (
-                        <div className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
-                            <div className="flex items-start gap-3">
-                                <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                                <div className="text-sm space-y-2 w-full">
-                                    <p className="font-semibold text-amber-800 dark:text-amber-200">
+                        <div className="mb-5 rounded-lg border border-[var(--warn-border)] bg-[var(--warn-soft)] p-3.5">
+                            <div className="flex items-start gap-2.5">
+                                <AlertTriangle className="w-4 h-4 text-[var(--warn)] shrink-0 mt-0.5" />
+                                <div className="text-xs space-y-2 w-full">
+                                    <p className="font-semibold text-[var(--warn)]">
                                         GitHub OAuth keys are not configured yet
                                     </p>
-                                    <p className="text-amber-800/80 dark:text-amber-200/80 leading-relaxed">
+                                    <p className="text-[var(--text-secondary)] leading-relaxed">
                                         Create an OAuth App in GitHub Settings,
-                                        then add these variables to{' '}
-                                        <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-amber-500/15">
+                                        add these variables to{' '}
+                                        <code className="font-mono px-1 py-0.5 rounded bg-[var(--bg-surface-muted)]">
                                             .env.local
-                                        </code>{' '}
-                                        and restart{' '}
-                                        <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-amber-500/15">
+                                        </code>
+                                        , and restart{' '}
+                                        <code className="font-mono px-1 py-0.5 rounded bg-[var(--bg-surface-muted)]">
                                             npm run dev
                                         </code>
                                         .
                                     </p>
                                     <div className="relative mt-2">
-                                        <pre className="rounded-lg bg-zinc-950 text-zinc-100 p-3 pr-16 text-xs font-mono overflow-x-auto leading-relaxed">
+                                        <pre className="rounded-md bg-[#141413] text-[#f2f0ec] p-3 pr-16 text-[11px] font-mono overflow-x-auto leading-relaxed">
                                             {ENV_SNIPPET}
                                         </pre>
                                         <button
                                             type="button"
                                             onClick={handleCopyEnv}
-                                            className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-medium transition cursor-pointer"
+                                            className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded bg-[#292826] hover:bg-[#3a3835] text-[#f2f0ec] text-[10px] font-medium transition cursor-pointer"
                                         >
                                             {copied ? (
                                                 <>
-                                                    <Check className="w-3 h-3 text-emerald-400" />
+                                                    <Check className="w-3 h-3" />
                                                     Copied
                                                 </>
                                             ) : (
@@ -162,7 +162,7 @@ export default function SignInClient({
                                         href="https://github.com/settings/developers"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300 hover:underline pt-1"
+                                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--text-primary)] hover:underline pt-1"
                                     >
                                         Open GitHub Developer Settings
                                         <ExternalLink className="w-3 h-3" />
@@ -171,12 +171,11 @@ export default function SignInClient({
                             </div>
                         </div>
                     ) : (
-                        <div className="mb-5 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3.5 flex items-center gap-2.5 text-sm text-emerald-800 dark:text-emerald-200">
-                            <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <div className="mb-5 rounded-lg border border-[var(--ok-border)] bg-[var(--ok-soft)] p-3 flex items-center gap-2 text-xs text-[var(--ok)]">
+                            <ShieldCheck className="w-4 h-4 shrink-0" />
                             <span>
-                                GitHub OAuth is configured. Read-only access to
-                                your profile &amp; public repos (no write
-                                permissions).
+                                Read-only access to your profile &amp; public
+                                repos (no write permissions).
                             </span>
                         </div>
                     )}
@@ -186,10 +185,10 @@ export default function SignInClient({
                             type="button"
                             onClick={handleGitHubSignIn}
                             disabled={!oauthConfigured || loading}
-                            className={`w-full inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+                            className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition ${
                                 oauthConfigured
-                                    ? 'bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 cursor-pointer shadow-sm'
-                                    : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-500 cursor-not-allowed'
+                                    ? 'bg-[var(--text-primary)] hover:opacity-90 text-[var(--bg-canvas)] cursor-pointer'
+                                    : 'bg-[var(--bg-surface-muted)] text-[var(--text-muted)] cursor-not-allowed'
                             }`}
                         >
                             <GitHubIcon className="w-4 h-4" />
@@ -200,50 +199,43 @@ export default function SignInClient({
                                   : 'GitHub OAuth Not Configured'}
                         </button>
 
-                        <div className="relative py-2">
+                        <div className="relative py-1">
                             <div className="absolute inset-0 flex items-center">
-                                <div className="w-full border-t border-zinc-200 dark:border-zinc-800" />
+                                <div className="w-full border-t border-[var(--border-subtle)]" />
                             </div>
-                            <div className="relative flex justify-center text-xs uppercase tracking-wider">
-                                <span className="bg-white dark:bg-zinc-900 px-3 text-zinc-400 dark:text-zinc-500 font-medium">
-                                    or explore instantly
+                            <div className="relative flex justify-center text-[10px] uppercase tracking-widest">
+                                <span className="bg-[var(--bg-surface)] px-3 text-[var(--text-muted)] font-mono">
+                                    or
                                 </span>
                             </div>
                         </div>
 
                         <Link
                             href="/dashboard?demo=1"
-                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 transition shadow-sm"
+                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-fg)] transition"
                         >
-                            <Play className="w-4 h-4 fill-current" />
-                            Launch Interactive Demo Dashboard
+                            <Play className="w-3.5 h-3.5 fill-current" />
+                            Open Interactive Demo
                             <ArrowRight className="w-4 h-4" />
                         </Link>
                     </div>
                 </div>
 
-                <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/70 p-4 text-xs text-zinc-600 dark:text-zinc-400 space-y-1.5">
-                    <p className="font-semibold text-zinc-800 dark:text-zinc-200">
-                        GitHub OAuth App quick checklist:
+                <div className="card-surface p-4 text-xs text-[var(--text-secondary)] space-y-1">
+                    <p className="font-semibold text-[var(--text-primary)] mb-1.5">
+                        Callback URL checklist
                     </p>
                     <p>
-                        1. Homepage URL:{' '}
-                        <code className="font-mono text-zinc-800 dark:text-zinc-200">
-                            http://localhost:3000
-                        </code>
-                    </p>
-                    <p>
-                        2. Authorization callback URL:{' '}
-                        <code className="font-mono text-zinc-800 dark:text-zinc-200">
+                        Local:{' '}
+                        <code className="font-mono text-[11px] text-[var(--text-primary)]">
                             http://localhost:3000/api/auth/callback/github
                         </code>
                     </p>
                     <p>
-                        3. Copy Client ID & generate a Client Secret into{' '}
-                        <code className="font-mono text-zinc-800 dark:text-zinc-200">
-                            .env.local
+                        Prod:{' '}
+                        <code className="font-mono text-[11px] text-[var(--text-primary)]">
+                            https://devtracker.amanpreetcodes.dev/api/auth/callback/github
                         </code>
-                        .
                     </p>
                 </div>
             </div>

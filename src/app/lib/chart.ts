@@ -156,25 +156,25 @@ export function buildHeatmap(
 }
 
 const LANGUAGE_COLORS: Record<string, string> = {
-    TypeScript: '#3178c6',
-    JavaScript: '#eab308',
-    Python: '#3b82f6',
-    Rust: '#ea580c',
-    Go: '#06b6d4',
-    CSS: '#8b5cf6',
-    HTML: '#f97316',
-    Java: '#b45309',
-    C: '#64748b',
-    'C++': '#ec4899',
-    Shell: '#10b981',
-    SQL: '#14b8a6',
-    Swift: '#fb7185',
-    Kotlin: '#a855f7',
+    TypeScript: '#26a641',
+    JavaScript: '#b08938',
+    Python: '#57534e',
+    Rust: '#a16236',
+    Go: '#78716c',
+    CSS: '#8c7a6b',
+    HTML: '#b85c38',
+    Java: '#8a5a3c',
+    C: '#44403c',
+    'C++': '#6b5b52',
+    Shell: '#68736a',
+    SQL: '#917f67',
+    Swift: '#bf5b3b',
+    Kotlin: '#856e57',
 }
 
 export function getLanguageColor(lang: string | null | undefined): string {
-    if (!lang) return '#71717a'
-    return LANGUAGE_COLORS[lang] || '#10b981'
+    if (!lang) return '#78716c'
+    return LANGUAGE_COLORS[lang] || '#a8a29e'
 }
 
 export function buildLanguageBreakdown(repos: GitHubRepo[]) {

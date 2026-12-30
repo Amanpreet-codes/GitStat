@@ -16,7 +16,6 @@ export default function PersonalRecordsCard({
     const records = [
         {
             icon: Award,
-            color: 'text-amber-600 dark:text-amber-400 bg-amber-500/10',
             label: 'Best Day PR',
             value: streakStats.bestDay ? String(streakStats.bestDay.count) : '0',
             sub: streakStats.bestDay
@@ -25,7 +24,6 @@ export default function PersonalRecordsCard({
         },
         {
             icon: Calendar,
-            color: 'text-cyan-600 dark:text-cyan-400 bg-cyan-500/10',
             label: 'Best Week PR',
             value: streakStats.bestWeek
                 ? String(streakStats.bestWeek.count)
@@ -36,14 +34,12 @@ export default function PersonalRecordsCard({
         },
         {
             icon: Flame,
-            color: 'text-orange-600 dark:text-orange-400 bg-orange-500/10',
             label: 'Longest Streak',
             value: `${streakStats.longestStreak}d`,
             sub: `${streakStats.totalDays} active days logged`,
         },
         {
             icon: Gauge,
-            color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
             label: 'Avg / Active Day',
             value: String(streakStats.averagePerActiveDay),
             sub: 'commits per session',
@@ -51,35 +47,28 @@ export default function PersonalRecordsCard({
     ]
 
     return (
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-sm">
+        <div className="card-surface p-5">
             <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-bold text-zinc-900 dark:text-white">
+                <h2 className="text-sm font-bold text-[var(--text-primary)]">
                     Personal Records
                 </h2>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-                    All-Time PRs
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
+                    All-time
                 </span>
             </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
                 {records.map((r) => (
-                    <div
-                        key={r.label}
-                        className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/50 p-3.5"
-                    >
-                        <div className="flex items-center gap-2 mb-2">
-                            <span
-                                className={`w-7 h-7 rounded-lg flex items-center justify-center ${r.color}`}
-                            >
-                                <r.icon className="w-3.5 h-3.5" />
-                            </span>
-                            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 truncate">
+                    <div key={r.label} className="card-muted p-3.5">
+                        <div className="flex items-center gap-1.5 mb-2 text-[var(--text-muted)]">
+                            <r.icon className="w-3.5 h-3.5 shrink-0" />
+                            <span className="text-[11px] font-medium truncate">
                                 {r.label}
                             </span>
                         </div>
-                        <p className="text-2xl font-black font-mono tracking-tight text-zinc-900 dark:text-white">
+                        <p className="text-2xl font-bold font-mono tabular-nums tracking-tight text-[var(--text-primary)]">
                             {r.value}
                         </p>
-                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">
+                        <p className="text-[11px] text-[var(--text-muted)] mt-0.5 truncate">
                             {r.sub}
                         </p>
                     </div>
